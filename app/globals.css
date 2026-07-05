@@ -49,3 +49,13 @@ body {
 }
 
 ::selection { background: rgba(34,217,238,0.3); }
+
+/* Process timeline node states (Task 11) */
+[data-step] .node {
+  background: var(--color-line);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+.step-active .node {
+  background: var(--color-accent);
+  box-shadow: 0 0 12px rgba(34, 217, 238, 0.6);
+}
