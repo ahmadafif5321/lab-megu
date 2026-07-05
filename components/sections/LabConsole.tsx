@@ -83,6 +83,9 @@ export function LabConsole() {
   function handleSelect(next: ConsoleScenario) {
     runCounter.current += 1;
     setRequest({ scenario: next, run: runCounter.current });
+    setPhase("typing");
+    setTypedText("");
+    setVisibleCount(0);
   }
 
   function handleSubmit(current: ConsoleScenario) {
@@ -156,7 +159,7 @@ export function LabConsole() {
                       {OUTPUT_FIELDS.map((field, i) => (
                         <div
                           key={field.key}
-                          className={`transition-opacity duration-300 ${
+                          className={`transition-opacity duration-300 motion-reduce:transition-none ${
                             i < visibleCount ? "opacity-100" : "opacity-0"
                           }`}
                         >
