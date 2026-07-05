@@ -6,6 +6,8 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@megu.my";
+
   return (
     <main className="mx-auto max-w-2xl px-6 py-24 sm:px-8 sm:py-32">
       <p className="font-mono text-sm tracking-widest text-accent">PRIVACY</p>
@@ -54,10 +56,10 @@ export default function PrivacyPage() {
           <p className="mt-3">
             To ask us to delete your submission, email{" "}
             <a
-              href="mailto:hello@megu.my"
+              href={`mailto:${contactEmail}`}
               className="text-accent underline-offset-4 hover:underline"
             >
-              hello@megu.my
+              {contactEmail}
             </a>
             .
           </p>
@@ -70,10 +72,10 @@ export default function PrivacyPage() {
           <p className="mt-3">
             Questions about this policy go to the same address:{" "}
             <a
-              href="mailto:hello@megu.my"
+              href={`mailto:${contactEmail}`}
               className="text-accent underline-offset-4 hover:underline"
             >
-              hello@megu.my
+              {contactEmail}
             </a>
             .
           </p>

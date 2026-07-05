@@ -1,7 +1,10 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import { resolve } from "node:path";
 
 export default defineConfig({
   resolve: { alias: { "@": resolve(__dirname) } },
-  test: { environment: "node" },
+  test: {
+    environment: "node",
+    exclude: [...configDefaults.exclude, "**/.next/**"],
+  },
 });
