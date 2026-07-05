@@ -37,9 +37,9 @@ const EDGES: [Point, Point][] = [
 ];
 
 const CARDS = [
-  { label: "webhook.in", dot: "bg-accent", cls: "left-0 top-6 -rotate-6", delay: "0s" },
-  { label: "auto.sync()", dot: "bg-accent-2", cls: "right-0 top-32 rotate-3", delay: "1.4s" },
-  { label: "dashboard.live", dot: "bg-accent", cls: "bottom-2 left-10 -rotate-2", delay: "0.7s" },
+  { dot: "bg-accent", cls: "left-0 top-6 -rotate-6", delay: "0s" },
+  { dot: "bg-accent-2", cls: "right-0 top-32 rotate-3", delay: "1.4s" },
+  { dot: "bg-accent", cls: "bottom-2 left-10 -rotate-2", delay: "0.7s" },
 ];
 
 export function HeroSceneFallback() {
@@ -81,16 +81,14 @@ export function HeroSceneFallback() {
         ))}
       </svg>
 
-      {CARDS.map((card) => (
+      {CARDS.map((card, i) => (
         <div
-          key={card.label}
+          key={i}
           className={`animate-float motion-reduce:animate-none absolute w-36 rounded-lg border border-line bg-bg-card px-3 py-2.5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.7)] ${card.cls}`}
           style={{ animationDelay: card.delay }}
         >
           <span className={`block h-1.5 w-1.5 rounded-full ${card.dot}`} aria-hidden="true" />
-          <span className="mt-2 block font-mono text-[11px] tracking-wide text-muted">
-            {card.label}
-          </span>
+          <div className="mt-2 h-1 w-8 rounded-full bg-line" aria-hidden="true" />
         </div>
       ))}
     </div>
