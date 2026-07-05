@@ -93,7 +93,7 @@ function Rig() {
 
 export default function HeroScene() {
   return (
-    <div className="h-[520px] w-full" aria-hidden>
+    <div className="aspect-square w-full max-w-[480px]" aria-hidden>
       <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 6], fov: 45 }} gl={{ antialias: true, alpha: true }}>
         <fog attach="fog" args={["#050508", 6, 12]} />
         <ambientLight intensity={0.3} />
