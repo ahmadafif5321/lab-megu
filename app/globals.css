@@ -14,6 +14,13 @@
   --font-display: var(--font-clash), sans-serif;
   --font-body: var(--font-satoshi), sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --animate-float: float 6s ease-in-out infinite alternate;
+}
+
+/* Slow float for hero fallback workflow cards (spec Task 8) */
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-14px); }
 }
 
 html { scroll-behavior: smooth; }
