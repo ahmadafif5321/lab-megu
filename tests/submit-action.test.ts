@@ -75,4 +75,22 @@ describe("submitProblem", () => {
 
     expect(result.status).toBe("success");
   });
+
+  it("db insert failure returns error instead of throwing", async () => {
+    vi.doMock("../lib/db", () => ({
+      insertSubmission: vi.fn(() => {
+        throw new Error("disk I/O error");
+      }),
+    }));
+    const { submitProblem } = await import("../app/actions/submit-problem");
+
+    const result = await submitProblem({ status: "idle" }, buildFormData({ email: "e@f.com" }));
+
+    expect(result).toEqual({
+      status: "error",
+      message: "Something went wrong. Please try again, or email us directly.",
+    });
+
+    vi.doUnmock("../lib/db");
+  });
 });
