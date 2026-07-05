@@ -58,6 +58,22 @@ function BrowserBar({ label }: { label: string }) {
   );
 }
 
+function PlaceholderMedia() {
+  return (
+    <div
+      className="grid-overlay flex aspect-[16/10] w-full items-end border-b border-line bg-bg-elevated p-6"
+      aria-hidden="true"
+    >
+      <div className="flex items-end gap-1.5">
+        <span className="h-8 w-1 rounded-full bg-line" />
+        <span className="h-5 w-1 rounded-full bg-line" />
+        <span className="h-10 w-1 rounded-full bg-line" />
+        <span className="h-4 w-1 rounded-full bg-line" />
+      </div>
+    </div>
+  );
+}
+
 const TAGS = ["Review Intelligence", "AI Audit", "SME Tool", "Dashboard"];
 
 type SupportCard = {
@@ -118,7 +134,7 @@ const SUPPORTING_CARDS: SupportCard[] = [
 function SupportCardTile({ card }: { card: SupportCard }) {
   const body = (
     <>
-      {card.shot && (
+      {card.shot ? (
         <div className="flex flex-col">
           <BrowserBar label={card.shot.label} />
           <Image
@@ -129,6 +145,8 @@ function SupportCardTile({ card }: { card: SupportCard }) {
             className="aspect-[16/10] w-full object-cover object-top"
           />
         </div>
+      ) : (
+        <PlaceholderMedia />
       )}
       <div className="flex flex-1 flex-col gap-3 p-6">
         <Badge label={card.badge.label} tone={card.badge.tone} />

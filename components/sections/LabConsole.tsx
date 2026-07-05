@@ -94,7 +94,7 @@ export function LabConsole() {
   }
 
   return (
-    <section id="console" aria-label="Lab Console" className="py-20 md:py-32">
+    <section id="console" aria-label="Lab Console" className="bg-bg-elevated py-20 md:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <SectionHeader
           index="04"

@@ -14,7 +14,7 @@ const NAV_LINKS = [
 function Wordmark({ onClick }: { onClick?: () => void }) {
   return (
     <a
-      href="#"
+      href="#hero"
       onClick={onClick}
       className="flex items-center gap-2.5 font-display font-semibold tracking-tight text-lg"
     >
