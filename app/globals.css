@@ -50,6 +50,13 @@ body {
 
 ::selection { background: rgba(34,217,238,0.3); }
 
+/* Lab console blinking cursor (Task 12) */
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.cursor-blink { animation: cursor-blink 1s step-end infinite; }
+
 /* Process timeline node states (Task 11) */
 [data-step] .node {
   background: var(--color-line);
