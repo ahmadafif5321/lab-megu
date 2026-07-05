@@ -1,14 +1,15 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 describe("insertSubmission", () => {
   beforeEach(() => {
+    vi.resetModules();
     process.env.DATABASE_PATH = join(mkdtempSync(join(tmpdir(), "labmegu-")), "test.db");
   });
   it("inserts and returns a uuid, row is readable", async () => {
-    const { insertSubmission, getDb } = await import("../lib/db?" + Math.random());
+    const { insertSubmission, getDb } = await import("../lib/db");
     const { id } = insertSubmission({
       name: "Aina", email: "a@b.com", company: "", problem: "Reports take hours every week.",
       currentTools: "Excel", desiredOutcome: "", website: "", startedAt: 0,
