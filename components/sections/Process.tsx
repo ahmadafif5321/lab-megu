@@ -65,7 +65,7 @@ export function Process() {
   );
 
   return (
-    <section id="process" ref={scope} className="py-20 md:py-32">
+    <section id="process" aria-label="Process" ref={scope} className="py-20 md:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <SectionHeader index="05" label="PROCESS" title="How messy ideas become working systems." />
 

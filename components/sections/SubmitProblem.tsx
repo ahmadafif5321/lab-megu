@@ -106,7 +106,7 @@ export function SubmitProblem() {
 
   if (state.status === "success") {
     return (
-      <section id="submit" className="glow-field py-20 md:py-32">
+      <section id="submit" aria-label="Submit a problem" className="glow-field py-20 md:py-32">
         <div className="mx-auto max-w-3xl px-6 sm:px-8">
           <SectionHeader
             index="08"
@@ -134,7 +134,7 @@ export function SubmitProblem() {
   }
 
   return (
-    <section id="submit" className="glow-field py-20 md:py-32">
+    <section id="submit" aria-label="Submit a problem" className="glow-field py-20 md:py-32">
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <SectionHeader
           index="08"

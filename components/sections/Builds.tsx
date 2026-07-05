@@ -126,7 +126,7 @@ const CARDS = [
 
 export function Builds() {
   return (
-    <section id="builds" className="bg-bg-elevated py-20 md:py-32">
+    <section id="builds" aria-label="What Lab Megu builds" className="bg-bg-elevated py-20 md:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <SectionHeader
           index="02"

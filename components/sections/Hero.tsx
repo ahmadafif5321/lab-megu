@@ -86,7 +86,11 @@ function ProofRailItem({ item }: { item: ProofItem }) {
 
 export function Hero() {
   return (
-    <section className="glow-field grid-overlay relative grid min-h-screen grid-cols-1 items-center gap-16 overflow-hidden px-6 pb-20 pt-32 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pt-24">
+    <section
+      id="hero"
+      aria-label="Hero"
+      className="glow-field grid-overlay relative grid min-h-screen grid-cols-1 items-center gap-16 overflow-hidden px-6 pb-20 pt-32 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pt-24"
+    >
       <div className="max-w-2xl">
         <p className="font-mono text-sm tracking-widest text-accent">
           LAB MEGU / AI + AUTOMATION + SYSTEMS

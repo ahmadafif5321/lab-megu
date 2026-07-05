@@ -18,7 +18,7 @@ const CARDS = [
 
 export function Manifesto() {
   return (
-    <section className="py-20 md:py-32">
+    <section id="manifesto" aria-label="Manifesto" className="py-20 md:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <SectionHeader
           index="01"

@@ -164,7 +164,7 @@ function SupportCardTile({ card }: { card: SupportCard }) {
 
 export function Portfolio() {
   return (
-    <section id="work" className="py-20 md:py-32">
+    <section id="work" aria-label="Portfolio" className="py-20 md:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <SectionHeader index="06" label="WORK" title="Proof, not promises." />
 

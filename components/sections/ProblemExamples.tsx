@@ -16,7 +16,7 @@ const QUOTES = [
 
 export function ProblemExamples() {
   return (
-    <section id="problems" className="py-20 md:py-32">
+    <section id="problems" aria-label="Problem examples" className="py-20 md:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <SectionHeader
           index="03"
