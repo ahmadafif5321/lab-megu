@@ -1,0 +1,151 @@
+{
+  "updatedAt": "2026-07-05T06:31:01.635Z",
+  "missions": [
+    {
+      "id": "session:06637e39-dd6a-42cd-a5c0-22e1c3c4969d:none",
+      "source": "session",
+      "name": "none",
+      "objective": "Session mission",
+      "createdAt": "2026-07-05T06:03:27.212Z",
+      "updatedAt": "2026-07-05T06:31:01.635Z",
+      "status": "running",
+      "workerCount": 10,
+      "taskCounts": {
+        "total": 10,
+        "pending": 0,
+        "blocked": 0,
+        "inProgress": 1,
+        "completed": 9,
+        "failed": 0
+      },
+      "agents": [
+        {
+          "name": "executor:a2a1cf5",
+          "role": "executor",
+          "ownership": "a2a1cf57ceeb596af",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:09:30.464Z"
+        },
+        {
+          "name": "code-reviewer:a6b871c",
+          "role": "code-reviewer",
+          "ownership": "a6b871c32a068029e",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:12:02.718Z"
+        },
+        {
+          "name": "executor:af92f3e",
+          "role": "executor",
+          "ownership": "af92f3e3267be8dc1",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:14:34.956Z"
+        },
+        {
+          "name": "code-reviewer:ae50434",
+          "role": "code-reviewer",
+          "ownership": "ae50434e26e7ee7a3",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:15:51.825Z"
+        },
+        {
+          "name": "executor:a2ebd9b",
+          "role": "executor",
+          "ownership": "a2ebd9b3efc129378",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:17:44.371Z"
+        },
+        {
+          "name": "code-reviewer:a73f001",
+          "role": "code-reviewer",
+          "ownership": "a73f001e3747aaa4c",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:19:02.705Z"
+        },
+        {
+          "name": "executor:a54ce5d",
+          "role": "executor",
+          "ownership": "a54ce5d3f406003e3",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:26:38.508Z"
+        },
+        {
+          "name": "executor:a63761c",
+          "role": "executor",
+          "ownership": "a63761c0e4d29d56a",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:28:26.308Z"
+        },
+        {
+          "name": "code-reviewer:ab2e898",
+          "role": "code-reviewer",
+          "ownership": "ab2e8988e022ebe07",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:30:32.416Z"
+        },
+        {
+          "name": "executor:a828e1c",
+          "role": "executor",
+          "ownership": "a828e1cdcf623873c",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-07-05T06:31:01.635Z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "session-start:ab2e8988e022ebe07:2026-07-05T06:28:46.639Z",
+          "at": "2026-07-05T06:28:46.639Z",
+          "kind": "update",
+          "agent": "code-reviewer:ab2e898",
+          "detail": "started code-reviewer:ab2e898",
+          "sourceKey": "session-start:ab2e8988e022ebe07"
+        },
+        {
+          "id": "session-stop:ab2e8988e022ebe07:2026-07-05T06:30:32.416Z",
+          "at": "2026-07-05T06:30:32.416Z",
+          "kind": "completion",
+          "agent": "code-reviewer:ab2e898",
+          "detail": "completed",
+          "sourceKey": "session-stop:ab2e8988e022ebe07"
+        },
+        {
+          "id": "session-start:a828e1cdcf623873c:2026-07-05T06:31:01.635Z",
+          "at": "2026-07-05T06:31:01.635Z",
+          "kind": "update",
+          "agent": "executor:a828e1c",
+          "detail": "started executor:a828e1c",
+          "sourceKey": "session-start:a828e1cdcf623873c"
+        }
+      ]
+    }
+  ]
+}
