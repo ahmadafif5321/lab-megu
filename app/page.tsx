@@ -6,6 +6,7 @@ import { ProblemExamples } from "@/components/sections/ProblemExamples";
 import { LabConsole } from "@/components/sections/LabConsole";
 import { Process } from "@/components/sections/Process";
 import { WhyLabMegu } from "@/components/sections/WhyLabMegu";
+import { SubmitProblem } from "@/components/sections/SubmitProblem";
 import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
@@ -20,6 +21,7 @@ export default function Home() {
         <LabConsole />
         <Process />
         <WhyLabMegu />
+        <SubmitProblem />
       </main>
       <Footer />
     </>
