@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-05
 **Domain:** https://lab.megu.my
-**Status:** Approved by user 2026-07-05. Implementation plan: `docs/superpowers/plans/2026-07-05-lab-megu-landing.md`.
+**Status:** Approved decisions locked via brainstorm interview; pending user spec review.
 
 ---
 
