@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-05
 **Domain:** https://lab.megu.my
-**Status:** Approved decisions locked via brainstorm interview; pending user spec review.
+**Status:** Approved by user 2026-07-05. Implementation plan: `docs/superpowers/plans/2026-07-05-lab-megu-landing.md`.
 
 ---
 
@@ -280,3 +280,152 @@ Ship only if: premium lab feel; 5-second clarity; not template-like; strong hero
 - User creates Telegram bot (@BotFather) → token + chat ID into `.env`.
 - KiraFaraid public URL: confirm before launch; card ships label-only if not public.
 - User runs cloudflared route command at deploy time (command provided in README).
+
+
+## Additional Guardrails
+
+### 1. Do Not Overbuild
+
+Lab Megu is a one-page showcase site first.
+
+Do not turn it into:
+
+* a SaaS product,
+* an admin dashboard,
+* a multi-page agency website,
+* a CMS,
+* a heavy AI demo,
+* or a complex backend system.
+
+The page should feel powerful because of the design, copy, motion, and proof — not because it has unnecessary features.
+
+### 2. Proof Must Appear Early
+
+Because the primary goal is credibility, show proof early.
+
+Add a small proof rail inside or directly below the hero:
+
+* Score by Megu — Live
+* Ejen Megu — Live
+* Whisper Malay — Open Source
+* Review Pipeline — Lab System
+
+This proof rail should be visually subtle but visible within the first screen or first scroll. It should make technical visitors immediately understand that Lab Megu ships real work.
+
+### 3. Truthful Portfolio Labels
+
+Every portfolio card must be labeled honestly.
+
+Allowed labels:
+
+* LIVE
+* OPEN SOURCE
+* LAB SYSTEM
+* INTERNAL TOOL
+* PRODUCT
+* PROTOTYPE
+
+Do not claim a project is live if there is no public URL.
+Do not claim a project is verified unless verification is real and documented.
+Do not invent screenshots.
+Use clean placeholders only when screenshots are not supplied.
+
+Change sensitive or overstrong portfolio wording:
+
+* KiraFaraid:
+  Use “Malaysian faraid calculator based on stated Shafi'i calculation rules.”
+  Do not use “verified” unless formal verification exists.
+
+* manusiawi:
+  Use “Open-source tool that rewrites robotic Malaysian BM into more natural, human-sounding text.”
+  Avoid positioning it as an AI-detection bypass tool.
+
+* Review Data Collector:
+  Use “A collection and reporting system for permitted review data sources, rate-limited workflows, and anonymized internal insight.”
+  Do not imply unsafe scraping or unauthorized data collection.
+
+### 4. Performance Is Part of the Design
+
+The site must feel smooth before it feels flashy.
+
+If any animation hurts mobile performance, simplify it.
+If the 3D scene causes jank, replace it with the fallback.
+If the page feels slow, reduce motion before reducing clarity.
+
+Hard rules:
+
+* Hero content must load before the 3D scene.
+* The 3D scene is decorative, not required.
+* Mobile must use fallback by default.
+* No scroll-jacking in v1.
+* No heavy external 3D assets in v1.
+* No animation should block form usage.
+
+### 5. Font and Asset Safety
+
+Use self-hosted fonts only if the font files are legally available in the project.
+
+If Clash Display or Satoshi files are not available, use legal alternatives:
+
+* Display: Space Grotesk, Cabinet Grotesk, or Geist
+* Body: Inter, Geist Sans, or system sans
+* Mono: JetBrains Mono or Geist Mono
+
+Do not include random downloaded font files unless licensing is clear.
+
+### 6. Backend Must Stay Boring
+
+The backend should be boring, reliable, and small.
+
+For v1:
+
+* Form submission
+* SQLite row
+* Telegram notification
+* Email fallback text
+* Honeypot
+* Minimum-fill-time spam check
+
+Do not add:
+
+* auth,
+* admin dashboard,
+* CMS,
+* AI analysis,
+* payment,
+* user accounts,
+* file uploads,
+* or analytics dashboard.
+
+Add a simple backup note:
+SQLite is correct for the mini PC deployment. If the site later moves to serverless hosting, migrate the same schema to Postgres.
+
+### 7. Hero Must Pass the 5-Second Test
+
+A visitor must understand this within 5 seconds:
+
+* Lab Megu builds practical systems.
+* It helps with messy business workflows.
+* It uses AI and automation where useful.
+* It has shipped real work.
+
+If the hero looks impressive but does not explain this, rewrite the hero before touching any animation.
+
+### 8. Final Anti-Template Test
+
+Before shipping, compare the page against generic AI agency templates.
+
+If the page could belong to any random “AI automation agency,” it fails.
+
+Lab Megu must feel:
+
+* more practical,
+* more technical,
+* more personal,
+* more proof-driven,
+* and more lab-like.
+
+When in doubt, choose clarity over animation, proof over promises, and smoothness over visual noise.
+
+once it complete, push new repo to ahmadafif5321 name this repo as lab megu. push all there. 
+

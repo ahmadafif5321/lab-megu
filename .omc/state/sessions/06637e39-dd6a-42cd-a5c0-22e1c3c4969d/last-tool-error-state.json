@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"ls -la \\\"/home/ahmadafif5321/Lab megu\\\" && git -C \\\"/home/ahmadafif5321/Lab megu\\\" log --oneline -5 2>&1 | head -5; git -C \\\"/home/ahmadafif5321/Lab megu\\\" branch -a 2>&1\",\"description\":\"L...",
+  "error": "Exit code 128\ntotal 12\ndrwxrwxr-x  3 ahmadafif5321 ahmadafif5321 4096 Jul  5 13:16 .\ndrwxr-x--- 70 ahmadafif5321 ahmadafif5321 4096 Jul  5 13:33 ..\ndrwxrwxr-x  3 ahmadafif5321 ahmadafif5321 4096 Jul  5 13:16 .omc\nfatal: not a git repository (or any of the parent directories): .git\nfatal: not a git repository (or any of the parent directories): .git",
+  "timestamp": "2026-07-05T05:33:34.053Z",
+  "retry_count": 1
+}
