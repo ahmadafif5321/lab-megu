@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { clash, satoshi } from "@/lib/fonts";
+import { GsapProvider } from "@/components/motion/GsapProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${clash.variable} ${satoshi.variable}`}>
-      <body>{children}</body>
+      <body>
+        <GsapProvider>{children}</GsapProvider>
+      </body>
     </html>
   );
 }
