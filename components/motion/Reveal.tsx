@@ -15,6 +15,6 @@ export function Reveal({ children, delay = 0, className }: Props) {
       { opacity: 0, y: 24 },
       { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay,
         scrollTrigger: { trigger: ref.current, start: "top 85%", once: true } });
-  }, { scope: ref, dependencies: [reduced] });
+  }, { scope: ref, dependencies: [reduced, delay] });
   return <div ref={ref} className={className}>{children}</div>;
 }
