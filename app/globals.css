@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@theme {
+  --color-bg: #050508;
+  --color-bg-elevated: #0b0b12;
+  --color-bg-card: #101018;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-text: #f4f4f6;
+  --color-muted: #9b9ba8;
+  --color-accent: #22d9ee;
+  --color-accent-2: #7c5cfc;
+  --font-display: var(--font-clash), sans-serif;
+  --font-body: var(--font-satoshi), sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1px grid overlay utility, ~4% opacity (spec §2) */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Ambient glow field (spec §2) */
+.glow-field {
+  background:
+    radial-gradient(600px circle at 70% 30%, rgba(34,217,238,0.10), transparent 60%),
+    radial-gradient(800px circle at 30% 80%, rgba(124,92,252,0.08), transparent 60%);
+}
+
+::selection { background: rgba(34,217,238,0.3); }
