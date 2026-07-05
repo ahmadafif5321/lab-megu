@@ -1,4 +1,4 @@
-import { HeroSceneFallback } from "@/components/three/HeroSceneFallback";
+import { HeroVisual } from "@/components/three/HeroVisual";
 
 export function Hero() {
   return (
@@ -39,7 +39,7 @@ export function Hero() {
       </div>
 
       <div id="hero-visual" className="relative">
-        <HeroSceneFallback />
+        <HeroVisual />
       </div>
     </section>
   );
