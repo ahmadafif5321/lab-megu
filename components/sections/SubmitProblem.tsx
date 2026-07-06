@@ -2,8 +2,8 @@
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import gsap from "gsap";
 import { submissionSchema } from "@/lib/validation";
+import { loadGsap } from "@/lib/gsap";
 import { submitProblem } from "@/app/actions/submit-problem";
 import { SectionHeader } from "@/components/SectionHeader";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
@@ -71,32 +71,43 @@ export function SubmitProblem() {
     if (reduced || !button) return;
     if (!window.matchMedia("(pointer:fine)").matches) return;
 
-    const xTo = gsap.quickTo(button, "x", { duration: 0.3, ease: "power3.out" });
-    const yTo = gsap.quickTo(button, "y", { duration: 0.3, ease: "power3.out" });
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
 
-    function handlePointerMove(e: PointerEvent) {
-      const rect = button!.getBoundingClientRect();
-      const relX = e.clientX - (rect.left + rect.width / 2);
-      const relY = e.clientY - (rect.top + rect.height / 2);
-      if (Math.hypot(relX, relY) > MAGNETIC_RANGE) {
+    loadGsap().then(({ gsap }) => {
+      if (cancelled) return;
+      const xTo = gsap.quickTo(button, "x", { duration: 0.3, ease: "power3.out" });
+      const yTo = gsap.quickTo(button, "y", { duration: 0.3, ease: "power3.out" });
+
+      function handlePointerMove(e: PointerEvent) {
+        const rect = button!.getBoundingClientRect();
+        const relX = e.clientX - (rect.left + rect.width / 2);
+        const relY = e.clientY - (rect.top + rect.height / 2);
+        if (Math.hypot(relX, relY) > MAGNETIC_RANGE) {
+          xTo(0);
+          yTo(0);
+          return;
+        }
+        xTo(relX * 0.4);
+        yTo(relY * 0.4);
+      }
+
+      function handlePointerLeave() {
         xTo(0);
         yTo(0);
-        return;
       }
-      xTo(relX * 0.4);
-      yTo(relY * 0.4);
-    }
 
-    function handlePointerLeave() {
-      xTo(0);
-      yTo(0);
-    }
+      button.addEventListener("pointermove", handlePointerMove);
+      button.addEventListener("pointerleave", handlePointerLeave);
+      cleanup = () => {
+        button.removeEventListener("pointermove", handlePointerMove);
+        button.removeEventListener("pointerleave", handlePointerLeave);
+      };
+    });
 
-    button.addEventListener("pointermove", handlePointerMove);
-    button.addEventListener("pointerleave", handlePointerLeave);
     return () => {
-      button.removeEventListener("pointermove", handlePointerMove);
-      button.removeEventListener("pointerleave", handlePointerLeave);
+      cancelled = true;
+      cleanup?.();
     };
   }, [reduced]);
 

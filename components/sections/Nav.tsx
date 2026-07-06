@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { loadGsap } from "@/lib/gsap";
 
 const NAV_LINKS = [
   { label: "What We Build", href: "#builds" },
@@ -57,11 +57,18 @@ export function Nav() {
   useEffect(() => {
     if (!open || reduced || !overlayLinksRef.current) return;
     const links = overlayLinksRef.current.querySelectorAll("a");
-    gsap.fromTo(
-      links,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.08 },
-    );
+    let cancelled = false;
+    loadGsap().then(({ gsap }) => {
+      if (cancelled) return;
+      gsap.fromTo(
+        links,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.08 },
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [open, reduced]);
 
   const closeMenu = () => setOpen(false);

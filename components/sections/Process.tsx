@@ -1,10 +1,9 @@
 "use client";
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef } from "react";
 import { SectionHeader } from "@/components/SectionHeader";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { useIdleReady } from "@/components/motion/useIdleReady";
+import { loadGsap } from "@/lib/gsap";
 
 const STEPS = [
   {
@@ -33,40 +32,54 @@ export function Process() {
   const scope = useRef<HTMLDivElement>(null);
   const stepsRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  // Process is below the fold; defer its ScrollTrigger creation past the idle
+  // gate and load GSAP lazily so the forced layout it triggers — and the GSAP
+  // bundle itself — stay out of the LCP/TBT window.
+  const ready = useIdleReady();
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
+  useEffect(() => {
+    if (!ready || !scope.current) return;
+    const root = scope.current;
+    const steps = stepsRef.current;
+    let cancelled = false;
+    let ctx: { revert: () => void } | undefined;
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          "#process-bar",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: stepsRef.current,
-              start: "top 60%",
-              end: "bottom 60%",
-              scrub: 0.5,
+    loadGsap().then(({ gsap, ScrollTrigger }) => {
+      if (cancelled) return;
+      ctx = gsap.context(() => {
+        const mm = gsap.matchMedia();
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+          gsap.fromTo(
+            "#process-bar",
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: steps,
+                start: "top 60%",
+                end: "bottom 60%",
+                scrub: 0.5,
+              },
             },
-          }
-        );
+          );
 
-        gsap.utils.toArray<HTMLElement>("[data-step]").forEach((el) => {
-          ScrollTrigger.create({
-            trigger: el,
-            start: "top 65%",
-            toggleClass: { targets: el, className: "step-active" },
+          gsap.utils.toArray<HTMLElement>("[data-step]").forEach((el) => {
+            ScrollTrigger.create({
+              trigger: el,
+              start: "top 65%",
+              toggleClass: { targets: el, className: "step-active" },
+            });
           });
         });
-      });
+      }, root);
+    });
 
-      return () => mm.revert();
-    },
-    { scope }
-  );
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
+  }, [ready]);
 
   return (
     <section id="process" aria-label="Process" ref={scope} className="py-20 md:py-32">
