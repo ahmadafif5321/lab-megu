@@ -56,6 +56,17 @@ export function SubmitProblem() {
   }, [setValue]);
 
   useEffect(() => {
+    function handlePrefill(e: Event) {
+      const detail = (e as CustomEvent<string>).detail;
+      if (detail) {
+        setValue("problem", detail, { shouldValidate: false });
+      }
+    }
+    window.addEventListener("labmegu:prefill", handlePrefill);
+    return () => window.removeEventListener("labmegu:prefill", handlePrefill);
+  }, [setValue]);
+
+  useEffect(() => {
     const button = buttonRef.current;
     if (reduced || !button) return;
     if (!window.matchMedia("(pointer:fine)").matches) return;

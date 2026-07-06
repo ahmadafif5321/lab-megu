@@ -36,32 +36,36 @@ export function Process() {
 
   useGSAP(
     () => {
-      if (reduced) return;
+      const mm = gsap.matchMedia();
 
-      gsap.fromTo(
-        "#process-bar",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: stepsRef.current,
-            start: "top 60%",
-            end: "bottom 60%",
-            scrub: 0.5,
-          },
-        }
-      );
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          "#process-bar",
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: stepsRef.current,
+              start: "top 60%",
+              end: "bottom 60%",
+              scrub: 0.5,
+            },
+          }
+        );
 
-      gsap.utils.toArray<HTMLElement>("[data-step]").forEach((el) => {
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top 65%",
-          toggleClass: { targets: el, className: "step-active" },
+        gsap.utils.toArray<HTMLElement>("[data-step]").forEach((el) => {
+          ScrollTrigger.create({
+            trigger: el,
+            start: "top 65%",
+            toggleClass: { targets: el, className: "step-active" },
+          });
         });
       });
+
+      return () => mm.revert();
     },
-    { scope, dependencies: [reduced] }
+    { scope }
   );
 
   return (

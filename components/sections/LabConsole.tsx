@@ -89,8 +89,10 @@ export function LabConsole() {
   }
 
   function handleSubmit(current: ConsoleScenario) {
-    sessionStorage.setItem("labmegu-prefill", `${current.chip} — ${current.detectedProblem}`);
+    const prefillText = `${current.chip} — ${current.detectedProblem}`;
+    sessionStorage.setItem("labmegu-prefill", prefillText);
     window.location.hash = "submit";
+    window.dispatchEvent(new CustomEvent("labmegu:prefill", { detail: prefillText }));
   }
 
   return (
