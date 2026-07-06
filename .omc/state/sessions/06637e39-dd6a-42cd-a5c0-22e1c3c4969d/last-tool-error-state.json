@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"cd \\\"/home/ahmadafif5321/Lab megu\\\" && npx tsc --noEmit 2>&1\"}",
-  "error": "Exit code 2\ntests/telegram.test.ts(14,41): error TS2345: Argument of type '{ name: string; email: string; company: string; problem: string; currentTools: string; desiredOutcome: string; website: string; startedAt: number; }' is not assignable to parameter of type '{ name: string; email: string; company: string; problem: string; currentTools: string; desiredOutcome: string; website: \"\"; startedAt: number; }'.\n  Types of property 'website' are incompatible.\n    Type 'string' is not assignable to t...",
-  "timestamp": "2026-07-05T06:31:41.073Z",
-  "retry_count": 1
-}
