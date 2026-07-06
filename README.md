@@ -55,6 +55,11 @@ Copy `.env.example` to `.env` and fill in the values below.
 | `DATABASE_PATH` | yes | File path for the SQLite database that stores submissions. Defaults to `./data/submissions.db`. |
 | `PORT` | yes, in production | Port the standalone server listens on. `3020` in production. |
 
+Note: `NEXT_PUBLIC_*` values are baked in at `next build` time. Changing
+them requires a rebuild and redeploy, not just a server restart.
+`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `DATABASE_PATH`, and `PORT` are
+read at runtime — a restart picks up changes to those.
+
 If `TELEGRAM_BOT_TOKEN` or `TELEGRAM_CHAT_ID` is missing, submissions are
 still saved to the database — only the Telegram notification is skipped
 (and the failure is logged, not surfaced to the visitor).
