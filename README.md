@@ -110,6 +110,15 @@ or open it in DB Browser for SQLite, TablePlus, etc.
 The app deploys as a Next.js standalone build, run directly with Node on
 the mini PC, port 3020, exposed through the existing cloudflared tunnel.
 
+Once the systemd service below is set up, subsequent deploys are one
+command (build → copy standalone assets → restart the user service):
+
+```bash
+npm run deploy
+```
+
+The manual steps it wraps:
+
 1. Build:
 
    ```bash

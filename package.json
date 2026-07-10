@@ -7,7 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy": "next build --turbopack && rm -rf .next/standalone/.next/static && cp -r .next/static .next/standalone/.next/static && cp -r public/. .next/standalone/public/ && systemctl --user restart lab-megu.service && systemctl --user is-active lab-megu.service"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.2.8",
