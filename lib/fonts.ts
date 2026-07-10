@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { Instrument_Serif } from "next/font/google";
 
 export const clash = localFont({
   src: [
@@ -15,5 +16,13 @@ export const satoshi = localFont({
     { path: "../public/fonts/Satoshi-Medium.woff2", weight: "500" },
   ],
   variable: "--font-satoshi",
+  display: "swap",
+});
+
+export const instrument = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-instrument",
   display: "swap",
 });

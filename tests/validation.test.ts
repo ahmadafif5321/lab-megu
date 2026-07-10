@@ -21,7 +21,12 @@ describe("submissionSchema", () => {
     expect(submissionSchema.safeParse({ ...valid, website: "spam.com" }).success).toBe(false);
   });
   it("allows missing optional fields", () => {
-    const { company, currentTools, desiredOutcome, ...rest } = valid;
-    expect(submissionSchema.safeParse(rest).success).toBe(true);
+    const requiredOnly = {
+      name: valid.name,
+      email: valid.email,
+      problem: valid.problem,
+      startedAt: valid.startedAt,
+    };
+    expect(submissionSchema.safeParse(requiredOnly).success).toBe(true);
   });
 });

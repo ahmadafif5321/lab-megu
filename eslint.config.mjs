@@ -18,6 +18,9 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // Standalone QA/screenshot tooling, not application code.
+      ".superpowers/**",
+      "scripts/**",
     ],
   },
 ];

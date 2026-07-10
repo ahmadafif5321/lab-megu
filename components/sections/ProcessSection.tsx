@@ -1,40 +1,35 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { SectionHeader } from "@/components/SectionHeader";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { useIdleReady } from "@/components/motion/useIdleReady";
 import { loadGsap } from "@/lib/gsap";
 
 const STEPS = [
   {
-    title: "Listen",
-    line: "You explain the messy part. No technical language needed.",
-  },
-  {
-    title: "Map",
-    line: "The problem becomes a simple workflow map.",
+    title: "Understand",
+    line: "You explain the messy part — no technical language needed. We map the real workflow, users, constraints and business outcome before designing anything.",
   },
   {
     title: "Simplify",
-    line: "Unnecessary features get cut. The useful first version gets defined.",
+    line: "Unnecessary complexity gets cut. We define the smallest system that can solve the real problem.",
   },
   {
     title: "Build",
-    line: "The automation, dashboard, AI workflow, or tool gets made.",
+    line: "The automation, dashboard, AI workflow or tool gets made — in clear, testable stages with solid technical foundations.",
   },
   {
     title: "Improve",
-    line: "Real usage decides what gets refined.",
+    line: "Real usage decides what gets refined. We observe, resolve friction and keep improving what matters.",
   },
 ];
 
-export function Process() {
+export function ProcessSection() {
   const scope = useRef<HTMLDivElement>(null);
   const stepsRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  // Process is below the fold; defer its ScrollTrigger creation past the idle
-  // gate and load GSAP lazily so the forced layout it triggers — and the GSAP
-  // bundle itself — stay out of the LCP/TBT window.
+  // Below the fold — defer ScrollTrigger creation past the idle gate so the
+  // GSAP bundle and its layout reads stay out of the LCP/TBT window.
   const ready = useIdleReady();
 
   useEffect(() => {
@@ -82,16 +77,31 @@ export function Process() {
   }, [ready]);
 
   return (
-    <section id="process" aria-label="Process" ref={scope} className="py-20 md:py-32">
+    <section
+      id="process"
+      aria-label="How we move"
+      ref={scope}
+      className="py-24 md:py-36"
+    >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <SectionHeader index="05" label="PROCESS" title="How messy ideas become working systems." />
+        <SectionHeading
+          index="04"
+          label="PROCESS"
+          title="How We Move"
+          sub="Four stages between a messy idea and a working system."
+        />
 
         <div ref={stepsRef} className="relative">
-          <div className="absolute left-4 top-0 h-full w-px bg-line" aria-hidden="true">
+          <div
+            className="absolute left-4 top-0 h-full w-px bg-line"
+            aria-hidden="true"
+          >
             <div
               id="process-bar"
-              className="h-full w-full origin-top bg-accent"
-              style={reduced ? { transform: "scaleY(1)" } : { transform: "scaleY(0)" }}
+              className="h-full w-full origin-top bg-text"
+              style={
+                reduced ? { transform: "scaleY(1)" } : { transform: "scaleY(0)" }
+              }
             />
           </div>
 
@@ -100,13 +110,24 @@ export function Process() {
               <div
                 key={step.title}
                 data-step
-                className={`grid grid-cols-[2rem_1fr] items-start gap-x-6${reduced ? " step-active" : ""}`}
+                className={`grid grid-cols-[2rem_1fr] items-start gap-x-6${
+                  reduced ? " step-active" : ""
+                }`}
               >
-                <span className="node mx-auto mt-1 h-2 w-2 rounded-full" aria-hidden="true" />
+                <span
+                  className="node mx-auto mt-1 h-2 w-2 rounded-full"
+                  aria-hidden="true"
+                />
                 <div>
-                  <p className="font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-1 font-display text-3xl font-semibold">{step.title}</h3>
-                  <p className="mt-2 text-muted">{step.line}</p>
+                  <p className="font-mono text-sm text-muted">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-1 font-display text-3xl font-semibold">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 max-w-2xl leading-relaxed text-muted">
+                    {step.line}
+                  </p>
                 </div>
               </div>
             ))}

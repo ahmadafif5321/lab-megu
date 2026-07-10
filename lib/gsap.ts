@@ -1,8 +1,9 @@
 /**
- * Lazily loads GSAP + ScrollTrigger as an async chunk and registers the plugin
- * exactly once. Keeping every GSAP import behind `import()` means the ~112 KB
- * GSAP bundle is split out of the initial hydration payload — it only downloads
- * and parses once a consumer actually needs it (after idle, or on interaction).
+ * Lazily loads GSAP + ScrollTrigger + ScrollToPlugin as an async chunk and
+ * registers the plugins exactly once. Keeping every GSAP import behind
+ * `import()` means the GSAP bundle is split out of the initial hydration
+ * payload — it only downloads and parses once a consumer actually needs it
+ * (after idle, or on interaction).
  */
 type GsapModule = {
   gsap: typeof import("gsap")["default"];
@@ -13,14 +14,16 @@ let cached: Promise<GsapModule> | undefined;
 
 export function loadGsap(): Promise<GsapModule> {
   if (!cached) {
-    cached = Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-      ([gsapMod, stMod]) => {
-        const gsap = gsapMod.default;
-        const { ScrollTrigger } = stMod;
-        gsap.registerPlugin(ScrollTrigger);
-        return { gsap, ScrollTrigger };
-      },
-    );
+    cached = Promise.all([
+      import("gsap"),
+      import("gsap/ScrollTrigger"),
+      import("gsap/ScrollToPlugin"),
+    ]).then(([gsapMod, stMod, scrollToMod]) => {
+      const gsap = gsapMod.default;
+      const { ScrollTrigger } = stMod;
+      gsap.registerPlugin(ScrollTrigger, scrollToMod.ScrollToPlugin);
+      return { gsap, ScrollTrigger };
+    });
   }
   return cached;
 }

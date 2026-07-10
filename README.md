@@ -5,19 +5,30 @@ dashboards, AI-assisted workflows, and internal tools for SMEs. This repo is
 the source for the Lab Megu landing page, deployed at
 [lab.megu.my](https://lab.megu.my).
 
-The page is a single-scroll showcase (Nav, Hero, Manifesto, What Lab Megu
-Builds, Problem Examples, Lab Console, Process, Portfolio, Why Lab Megu,
-Submit Problem, Footer) plus a `/privacy` page. Its job is credibility: show
-real proof of shipped work and give visitors a way to send in their own
-messy problem.
+The page is a single-scroll, cinematic showcase: pill navigation, a
+scroll-scrubbed video hero with oversized typography, a glass About panel
+with a capability marquee, then Services, Lab Console, Selected Systems
+(work), Process, Capabilities, Contact (submit-problem form) and Footer,
+plus a `/privacy` page. Its job is credibility: show real proof of shipped
+work and give visitors a way to send in their own messy problem.
+
+The hero video is scrubbed by scroll (never played): a
+`requestAnimationFrame` loop lerps `video.currentTime` toward a target
+derived from hero-relative scroll progress, gated by an
+IntersectionObserver and `visibilitychange` so no work runs once the hero
+leaves the viewport. Under `prefers-reduced-motion` the video holds a
+static frame and all parallax / character animation is disabled. If the
+video fails to load, the black background and typography carry the hero.
+The video URL lives in `lib/site.ts` (`HERO_VIDEO_SRC`); contact links are
+env-driven (`NEXT_PUBLIC_CONTACT_EMAIL`, optional `NEXT_PUBLIC_WHATSAPP_URL`).
 
 ## Stack
 
 - Next.js 15 (App Router) + TypeScript
 - Tailwind CSS v4
-- React Three Fiber + Drei for the hero scene (desktop only, static fallback
-  elsewhere)
-- GSAP + ScrollTrigger for scroll reveals and the process timeline
+- GSAP + ScrollTrigger + ScrollToPlugin (lazy-loaded via `lib/gsap.ts`) for
+  the hero scrub, glass-panel entrance, scroll reveals, smooth nav
+  scrolling and the process timeline
 - React Hook Form + Zod for the submit-problem form, handled by a server
   action
 - better-sqlite3 for storage, Telegram Bot API for notifications

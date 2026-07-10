@@ -1,26 +1,20 @@
 import Image from "next/image";
-import { SectionHeader } from "@/components/SectionHeader";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 
 type BadgeTone = "live" | "open" | "plain";
 
 function Badge({ label, tone }: { label: string; tone: BadgeTone }) {
-  const toneClass =
-    tone === "live"
-      ? "border-accent/40 text-accent"
-      : tone === "open"
-        ? "border-accent-2/40 text-accent-2"
-        : "border-line text-muted";
-
   return (
-    <span
-      className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] tracking-[0.15em] ${toneClass}`}
-    >
+    <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 font-mono text-[10px] tracking-[0.15em] text-text/70">
       {tone === "live" && (
         <span
           className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse motion-reduce:animate-none"
           aria-hidden="true"
         />
+      )}
+      {tone === "open" && (
+        <span className="h-1.5 w-1.5 rounded-full bg-white/60" aria-hidden="true" />
       )}
       {label}
     </span>
@@ -74,10 +68,9 @@ function PlaceholderMedia() {
   );
 }
 
-const TAGS = ["Review Intelligence", "AI Audit", "SME Tool", "Dashboard"];
-
 type SupportCard = {
   title: string;
+  category: string;
   description: string;
   badge: { label: string; tone: BadgeTone };
   href?: string;
@@ -87,8 +80,9 @@ type SupportCard = {
 const SUPPORTING_CARDS: SupportCard[] = [
   {
     title: "Ejen Megu",
+    category: "Affiliate Platform",
     description:
-      "Affiliate & referral platform: tracked links, commission handling, payment integration.",
+      "Affiliate & seller management system for local businesses: tracked links, commission handling, payment integration.",
     badge: { label: "LIVE", tone: "live" },
     href: "https://ejen.megu.my",
     shot: {
@@ -98,34 +92,39 @@ const SUPPORTING_CARDS: SupportCard[] = [
     },
   },
   {
+    title: "Whisper Malay",
+    category: "Open Source · Voice AI",
+    description:
+      "Android voice transcription app running Whisper locally, built for Bahasa Melayu.",
+    badge: { label: "OPEN SOURCE", tone: "open" },
+    href: "https://github.com/ahmadafif5321/Whisper-Malay",
+  },
+  {
     title: "KiraFaraid",
+    category: "Product",
     description:
       "Malaysian faraid calculator based on stated Shafi'i calculation rules.",
     badge: { label: "PRODUCT", tone: "plain" },
   },
   {
-    title: "Whisper Malay",
-    description:
-      "Open-source Android voice transcription app running Whisper locally, built for Bahasa Melayu.",
-    badge: { label: "OPEN SOURCE", tone: "open" },
-    href: "https://github.com/ahmadafif5321/Whisper-Malay",
-  },
-  {
     title: "Review Data Collector",
+    category: "Lab System · Data",
     description:
-      "A collection and reporting system for permitted review data sources, rate-limited workflows, and anonymized internal insight.",
+      "Collection and reporting system for permitted review data sources, rate-limited workflows and anonymized internal insight.",
     badge: { label: "LAB SYSTEM", tone: "plain" },
   },
   {
     title: "Keyword Intelligence Pipeline",
+    category: "Lab System · Data",
     description:
       "Social keyword monitoring pipeline turning scattered posts into structured signals.",
     badge: { label: "LAB SYSTEM", tone: "plain" },
   },
   {
     title: "manusiawi",
+    category: "Open Source · Language",
     description:
-      "Open-source tool that rewrites robotic Malaysian BM into more natural, human-sounding text.",
+      "Tool that rewrites robotic Malaysian BM into more natural, human-sounding text.",
     badge: { label: "OPEN SOURCE", tone: "open" },
     href: "https://github.com/ahmadafif5321/manusiawi",
   },
@@ -142,6 +141,7 @@ function SupportCardTile({ card }: { card: SupportCard }) {
             alt={card.shot.alt}
             width={1280}
             height={800}
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="aspect-[16/10] w-full object-cover object-top"
           />
         </div>
@@ -149,20 +149,23 @@ function SupportCardTile({ card }: { card: SupportCard }) {
         <PlaceholderMedia />
       )}
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <Badge label={card.badge.label} tone={card.badge.tone} />
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-xl font-semibold">{card.title}</h3>
+        <div className="flex items-center justify-between gap-3">
+          <Badge label={card.badge.label} tone={card.badge.tone} />
           {card.href && (
-            <ArrowGlyph className="mt-1.5 shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <ArrowGlyph className="shrink-0 text-text/60 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
           )}
         </div>
-        <p className="text-sm text-muted">{card.description}</p>
+        <h3 className="font-display text-xl font-semibold">{card.title}</h3>
+        <p className="font-mono text-[10px] tracking-[0.15em] text-text/45">
+          {card.category.toUpperCase()}
+        </p>
+        <p className="text-sm leading-relaxed text-muted">{card.description}</p>
       </div>
     </>
   );
 
   const sharedClass =
-    "group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg-card transition-colors";
+    "group flex h-full flex-col overflow-hidden rounded-2xl border border-line transition-colors";
 
   if (card.href) {
     return (
@@ -170,7 +173,7 @@ function SupportCardTile({ card }: { card: SupportCard }) {
         href={card.href}
         target="_blank"
         rel="noopener"
-        className={`${sharedClass} hover:border-accent`}
+        className={`${sharedClass} hover:border-white/40`}
       >
         {body}
       </a>
@@ -180,14 +183,23 @@ function SupportCardTile({ card }: { card: SupportCard }) {
   return <div className={sharedClass}>{body}</div>;
 }
 
-export function Portfolio() {
+export function SelectedWorkSection() {
   return (
-    <section id="work" aria-label="Portfolio" className="py-20 md:py-32">
+    <section
+      id="work"
+      aria-label="Selected systems"
+      className="bg-bg-elevated py-24 md:py-36"
+    >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <SectionHeader index="06" label="WORK" title="Proof, not promises." />
+        <SectionHeading
+          index="03"
+          label="WORK"
+          title="Selected Systems"
+          sub="Proof, not promises — live products, open source and lab systems."
+        />
 
         <Reveal>
-          <div className="overflow-hidden rounded-3xl border border-line bg-bg-card lg:grid lg:grid-cols-2">
+          <div className="overflow-hidden rounded-3xl border border-line lg:grid lg:grid-cols-2">
             <div className="flex flex-col gap-6 p-8 sm:p-10 lg:p-14">
               <Badge label="LIVE" tone="live" />
 
@@ -195,33 +207,27 @@ export function Portfolio() {
                 Score by Megu
               </h3>
 
-              <p className="max-w-md text-muted">
-                An AI-assisted review intelligence tool that helps businesses
-                understand customer reviews, competitor signals, trust
-                indicators, and practical improvement opportunities.
+              <p className="font-mono text-[10px] tracking-[0.15em] text-text/45">
+                REVIEW INTELLIGENCE · AI AUDIT · SME TOOL
               </p>
 
-              <p className="max-w-md border-l-2 border-accent/40 pl-4 text-sm text-muted">
-                Score by Megu is exactly the kind of focused system this lab
-                exists to build — one tool, one real problem.
+              <p className="max-w-md leading-relaxed text-muted">
+                Businesses sit on hundreds of customer reviews with no usable
+                insight. Score by Megu turns them into trust indicators,
+                competitor signals and practical improvement opportunities — a
+                fast business audit, not another dashboard to babysit.
               </p>
 
-              <div className="flex flex-wrap gap-2">
-                {TAGS.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-line px-3 py-1 font-mono text-[10px] tracking-[0.15em] text-muted"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <p className="max-w-md border-l border-white/25 pl-4 text-sm leading-relaxed text-muted">
+                Exactly the kind of focused system this lab exists to build —
+                one tool, one real problem.
+              </p>
 
               <a
                 href="https://score.megu.my"
                 target="_blank"
                 rel="noopener"
-                className="mt-2 w-fit rounded-full bg-accent px-7 py-3 font-medium text-bg transition-[filter] hover:brightness-110"
+                className="mt-2 w-fit rounded-full bg-[#f0f0f0] px-7 py-3 font-medium text-black transition-opacity hover:opacity-85"
               >
                 View Score by Megu
               </a>
@@ -234,6 +240,7 @@ export function Portfolio() {
                 alt="Score by Megu review intelligence dashboard screenshot"
                 width={1280}
                 height={800}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="aspect-[16/10] w-full object-cover object-top"
               />
             </div>

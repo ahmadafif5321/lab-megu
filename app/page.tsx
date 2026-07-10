@@ -1,29 +1,25 @@
-import { Nav } from "@/components/sections/Nav";
-import { Hero } from "@/components/sections/Hero";
-import { Manifesto } from "@/components/sections/Manifesto";
-import { Builds } from "@/components/sections/Builds";
-import { ProblemExamples } from "@/components/sections/ProblemExamples";
+import { PillNav } from "@/components/navigation/PillNav";
+import { CinematicHero } from "@/components/hero/CinematicHero";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 import { LabConsole } from "@/components/sections/LabConsole";
-import { Process } from "@/components/sections/Process";
-import { Portfolio } from "@/components/sections/Portfolio";
-import { WhyLabMegu } from "@/components/sections/WhyLabMegu";
-import { SubmitProblem } from "@/components/sections/SubmitProblem";
+import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
     <>
-      <Nav />
-      <main>
-        <Hero />
-        <Manifesto />
-        <Builds />
-        <ProblemExamples />
+      <PillNav />
+      <main id="main-content">
+        <CinematicHero />
+        <ServicesSection />
         <LabConsole />
-        <Process />
-        <Portfolio />
-        <WhyLabMegu />
-        <SubmitProblem />
+        <SelectedWorkSection />
+        <ProcessSection />
+        <CapabilitiesSection />
+        <ContactSection />
       </main>
       <Footer />
     </>
